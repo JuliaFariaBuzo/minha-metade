@@ -135,12 +135,12 @@ A documentação técnica será elaborada utilizando conceitos de Engenharia de 
 - [ ] Levantamento de requisitos funcionais.
 - [ ] Levantamento de requisitos não funcionais.
 - [ ] Documentação das regras de negócio.
-- [ ] Diagrama de Casos de Uso.
-- [ ] Diagrama de Classes.
-- [ ] Diagrama de Objetos.
-- [ ] Diagrama Entidade-Relacionamento (DER).
-- [ ] Diagrama de Atividades.
-- [ ] Diagrama de Sequência.
+- [x] Diagrama de Casos de Uso.
+- [x] Diagrama de Classes.
+- [x] Diagrama de Objetos.
+- [x] Diagrama Entidade-Relacionamento (DER).
+- [x] Diagrama de Atividades.
+- [x] Diagrama de Sequência.
 - [ ] Prototipação das interfaces.
 - [ ] Documentação da API REST.
 
