@@ -1,27 +1,46 @@
 # Documentação técnica — Minha Metade
 
-Documentação de requisitos, regras de negócio, modelagem e desenvolvimento da aplicação.
+Índice consolidado dos documentos planejados. Os diagramas e requisitos foram preparados anteriormente; este pacote complementa a documentação. Não representa software implementado ou testes executados.
 
-## Documentos iniciais
+## Requisitos e regras
 
-- [Escopo do projeto](requisitos/escopo-do-projeto.md)
+- [Escopo](requisitos/escopo-do-projeto.md)
 - [Requisitos funcionais](requisitos/requisitos-funcionais.md)
 - [Requisitos não funcionais](requisitos/requisitos-nao-funcionais.md)
 - [Regras de negócio](regras-de-negocio/regras-de-negocio.md)
 
-## Organização dos próximos documentos
+## Modelagem
 
-| Pasta | Conteúdo | Situação inicial |
-|---|---|---|
-| `diagramas/casos-de-uso/` | Diagrama UML e especificação textual | Diagrama esboçado; especificação pendente |
-| `diagramas/classes/` | Diagrama de classes | Esboçado |
-| `diagramas/objetos/` | Diagrama de objetos | Esboçado |
-| `diagramas/der/` | Modelos conceitual, lógico e físico; dicionário de dados; arquivo Workbench | Conceitual e lógico esboçados; demais pendentes |
-| `diagramas/atividades/` | Fluxos de criação e sorteio | Pendente |
-| `diagramas/sequencia/` | Interações entre componentes | Pendente |
-| `prototipos/` | Interfaces administrativas e de participação | Prévia inicial |
-| `arquitetura/` | Arquitetura e decisões técnicas | Parcial |
-| `api/` | Contratos HTTP | Parcial |
-| `testes/` | Plano e casos de teste | Parcial |
+- [Índice de diagramas](INDICE-DIAGRAMAS.md)
+- [Casos de uso](diagramas/casos-de-uso/diagrama-casos-de-uso.svg)
+- [Especificação de casos de uso](diagramas/casos-de-uso/especificacao-casos-de-uso.md)
+- [Classes](diagramas/classes/diagrama-classes.svg)
+- [Objetos](diagramas/objetos/diagrama-objetos.svg)
+- [Modelo conceitual](diagramas/der/modelo-conceitual.svg)
+- [Modelo lógico](diagramas/der/modelo-logico.svg)
+- [Dicionário de dados](diagramas/der/dicionario-de-dados.md)
+- [Atividade: criar evento](diagramas/atividades/criacao-evento.svg)
+- [Atividade: sortear frase](diagramas/atividades/realizacao-sorteio.svg)
+- [Sequência: autenticação](diagramas/sequencia/autenticacao-adm.svg)
+- [Sequência: criar evento](diagramas/sequencia/criacao-evento.svg)
+- [Sequência: entrada](diagramas/sequencia/entrada-evento.svg)
+- [Sequência: sorteio](diagramas/sequencia/realizacao-sorteio.svg)
+- [Estados do evento](diagramas/estados/estados-evento.svg)
 
-Os esboços de diagramas foram definidos durante o planejamento e ainda precisam ser revisados e exportados. Este índice não presume que os arquivos já estejam no repositório. Os requisitos e regras são propostas, não funcionalidades implementadas.
+## Arquitetura, API e testes
+
+- [Arquitetura do sistema](arquitetura/arquitetura-sistema.md)
+- [Diagrama de arquitetura](arquitetura/diagrama-arquitetura.svg)
+- [Contrato REST](api/endpoints.md)
+- [Plano de testes](testes/plano-de-testes.md)
+- [Casos de teste](testes/casos-de-teste.md)
+
+## Pendências
+
+- [ ] Criar e testar o schema MySQL; gerar modelo físico e arquivo Workbench pela autora.
+- [ ] Atualizar DER lógico: coluna EVENTO_FRASE.id_par e FKs compostas, conforme dicionário.
+- [ ] Validar decisões propostas (exclusão, retenção, acesso individual e sessão administrativa).
+- [ ] Protótipos (não incluídos nesta entrega).
+- [ ] Implementação, execução dos testes e deploy.
+
+O pacote complementar substitui apenas este índice se já existir. Não substitui os requisitos nem os diagramas anteriores.

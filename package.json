@@ -1,0 +1,33 @@
+{
+  "name": "minha-metade",
+  "version": "1.0.0",
+  "description": "![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow)\r ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1)\r ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)\r ![Node.js](https://img.shields.io/badge/Node.js-339933)",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JuliaFariaBuzo/minha-metade.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/JuliaFariaBuzo/minha-metade/issues"
+  },
+  "homepage": "https://github.com/JuliaFariaBuzo/minha-metade#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
