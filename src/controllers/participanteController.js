@@ -62,9 +62,72 @@ async function entrarEvento(req, res) {
         });
     }
 }
+// Sortear frase
+async function sortearFrase(req, res) {
+    try {
+        const resultado = await participanteService.sortearFrase(
+            req.participacao
+        );
+
+        return res.status(200).json({
+            mensagem: resultado.jaSorteada
+                ? 'Você já possui uma frase sorteada!'
+                : 'Frase sorteada com sucesso!',
+            ...resultado
+        });
+
+    } catch (erro) {
+        return res.status(erro.status || 500).json({
+            mensagem: erro.status
+                ? erro.message
+                : 'Erro interno do servidor.'
+        });
+    }
+}
+async function consultarFrase(req, res) {
+    try {
+        const frase = await participanteService.consultarFrase(
+            req.participacao
+        );
+
+        return res.status(200).json({ frase });
+
+    } catch (erro) {
+
+        // Exibir erro no terminal do servidor
+        console.error('Erro ao consultar frase:', erro);
+
+        return res.status(erro.status || 500).json({
+            mensagem: erro.status
+                ? erro.message
+                : 'Erro interno do servidor.'
+        });
+    }
+}
+
+// Consultar status da participação
+async function consultarStatus(req, res) {
+    try {
+        const status = await participanteService.consultarStatus(
+            req.participacao
+        );
+
+        return res.status(200).json(status);
+
+    } catch (erro) {
+        return res.status(erro.status || 500).json({
+            mensagem: erro.status
+                ? erro.message
+                : 'Erro interno do servidor.'
+        });
+    }
+}
 
 module.exports = {
     consultarEvento,
     validarSenha,
-    entrarEvento
+    entrarEvento,
+    sortearFrase,
+    consultarFrase,
+    consultarStatus
 };

@@ -1,7 +1,7 @@
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
-
 const participanteController = require('../controllers/participanteController');
+const participanteAuthMiddleware = require('../middlewares/participanteAuthMiddleware');
 
 const router = express.Router();
 
@@ -34,6 +34,27 @@ router.post(
     '/eventos/:codigo/entrar',
     limitarAcesso,
     participanteController.entrarEvento
+);
+
+// Sortear frase
+router.post(
+    '/eventos/:codigo/sortear',
+    participanteAuthMiddleware.autenticarParticipante,
+    participanteController.sortearFrase
+);
+
+// Consultar própria frase
+router.get(
+    '/participacao/:codigo/frase',
+    participanteAuthMiddleware.autenticarParticipante,
+    participanteController.consultarFrase
+);
+
+// Consultar status da participação
+router.get(
+    '/participacao/:codigo/status',
+    participanteAuthMiddleware.autenticarParticipante,
+    participanteController.consultarStatus
 );
 
 module.exports = router;

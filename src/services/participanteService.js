@@ -171,9 +171,106 @@ async function entrarEvento(codigo, dados) {
         token
     };
 }
+// Consultar própria frase
+async function consultarFrase(participacao) {
+
+    const dados = await participanteModel.buscarMinhaParticipacao(
+        participacao.id_evento,
+        participacao.id_evento_participante
+    );
+
+    if (!dados) {
+        throw criarErro('Participação não encontrada.', 404);
+    }
+
+    if (dados.id_evento_frase === null) {
+        throw criarErro(
+            'Você ainda não sorteou uma frase.',
+            404
+        );
+    }
+
+    return {
+        textoFrase: dados.texto_frase,
+        dataSorteio: dados.data_sorteio
+    };
+}
+
+// Realizar sorteio
+async function sortearFrase(participacao) {
+
+    const resultado = await participanteModel.sortearFrase(
+        participacao.id_evento,
+        participacao.id_evento_participante
+    );
+
+    if (resultado === 'PARTICIPACAO_NAO_ENCONTRADA') {
+        throw criarErro('Participação não encontrada.', 404);
+    }
+
+    if (resultado === 'EVENTO_INDISPONIVEL') {
+        throw criarErro(
+            'Este evento não está disponível para novos sorteios.',
+            409
+        );
+    }
+
+    if (resultado === 'SEM_FRASES') {
+        throw criarErro(
+            'Não existem frases disponíveis.',
+            409
+        );
+    }
+
+    if (
+        resultado !== 'OK' &&
+        resultado !== 'JA_SORTEADA'
+    ) {
+        throw new Error('Resultado inesperado da operação.');
+    }
+
+    const frase = await consultarFrase(participacao);
+
+    return {
+        jaSorteada: resultado === 'JA_SORTEADA',
+        frase
+    };
+}
+
+// Consultar status da participação
+async function consultarStatus(participacao) {
+
+    const dados = await participanteModel.buscarMinhaParticipacao(
+        participacao.id_evento,
+        participacao.id_evento_participante
+    );
+
+    if (!dados) {
+        throw criarErro('Participação não encontrada.', 404);
+    }
+
+    const sorteadas = Number(dados.sorteadas);
+    const qtdFrases = Number(dados.qtd_frases);
+
+    return {
+        nome: dados.nome,
+        status: dados.status,
+        jaSorteou: dados.id_evento_frase !== null,
+        qtdParticipantes: dados.qtd_participantes,
+
+        progresso: {
+            inscritos: Number(dados.inscritos),
+            sorteadas,
+            disponiveis: qtdFrases - sorteadas
+        }
+    };
+}
 
 module.exports = {
     consultarEvento,
     validarSenha,
-    entrarEvento
+    entrarEvento,
+    sortearFrase,
+    consultarFrase,
+    consultarStatus
 };
