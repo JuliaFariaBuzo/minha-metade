@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Área administrativa | Minha Metade</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/admin.js" defer></script>
+</head>
+
+<body>
+
+    <main class="auth-layout">
+
+        <aside class="auth-aside">
+
+            <img src="/images/logo.svg" alt="">
+
+            <h2>Toda metade tem seu par.</h2>
+
+            <p>
+                Encontros mais leves, divertidos
+                e memoráveis.
+            </p>
+
+        </aside>
+
+        <section class="auth-content">
+
+            <a href="/" class="brand">
+                <img src="/images/logo.svg" alt="">
+                <span>minha metade.</span>
+            </a>
+
+            <!-- Login -->
+
+            <section id="tela-login">
+
+                <h1>Entrar</h1>
+
+                <p class="auth-description">
+                    Acesse sua conta administrativa.
+                </p>
+
+                <form id="form-login" class="auth-form">
+
+                    <div class="field">
+                        <label for="login-email">E-mail</label>
+
+                        <input
+                            type="email"
+                            id="login-email"
+                            autocomplete="email"
+                            placeholder="voce@email.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="login-senha">Senha</label>
+
+                        <input
+                            type="password"
+                            id="login-senha"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn primary">
+                        Entrar
+                    </button>
+
+                </form>
+
+                <a href="#cadastro" class="auth-link">
+                    Ainda não tenho uma conta
+                </a>
+
+            </section>
+
+            <!-- Cadastro -->
+
+            <section id="tela-cadastro" hidden>
+
+                <h1>Criar conta</h1>
+
+                <p class="auth-description">
+                    Organize seus próprios eventos.
+                </p>
+
+                <form id="form-cadastro" class="auth-form">
+
+                    <div class="field">
+                        <label for="cadastro-nome">Nome</label>
+
+                        <input
+                            type="text"
+                            id="cadastro-nome"
+                            autocomplete="name"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="cadastro-email">E-mail</label>
+
+                        <input
+                            type="email"
+                            id="cadastro-email"
+                            autocomplete="email"
+                            maxlength="255"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="cadastro-senha">Senha</label>
+
+                        <input
+                            type="password"
+                            id="cadastro-senha"
+                            autocomplete="new-password"
+                            minlength="12"
+                            maxlength="128"
+                            placeholder="Mínimo de 12 caracteres"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn primary">
+                        Criar conta
+                    </button>
+
+                </form>
+
+                <a href="#login" class="auth-link">
+                    Já tenho uma conta
+                </a>
+
+            </section>
+
+            <!-- Dashboard inicial -->
+
+            <section id="tela-dashboard" hidden>
+
+                <h1>Meus eventos</h1>
+
+                <p class="auth-description">
+                    Acompanhe seus eventos cadastrados.
+                </p>
+
+                <ul id="lista-eventos" class="event-list"></ul>
+
+                <button id="atualizar-eventos" class="btn secondary">
+                    Atualizar eventos
+                </button>
+
+                <button id="btn-sair" class="btn primary">
+                    Sair
+                </button>
+
+            </section>
+
+            <p id="mensagem" class="message" role="status"></p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
