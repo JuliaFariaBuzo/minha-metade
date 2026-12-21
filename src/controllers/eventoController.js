@@ -176,6 +176,68 @@ async function removerPar(req, res) {
         });
     }
 }
+// Abrir evento
+async function abrirEvento(req, res) {
+    try {
+        const evento = await eventoService.abrirEvento(
+            req.params.id,
+            req.adm.id_adm
+        );
+
+        return res.status(200).json({
+            mensagem: 'Evento aberto com sucesso!',
+            evento
+        });
+
+    } catch (erro) {
+        return res.status(erro.status || 500).json({
+            mensagem: erro.status
+                ? erro.message
+                : 'Erro interno do servidor.'
+        });
+    }
+}
+
+// Encerrar evento
+async function encerrarEvento(req, res) {
+    try {
+        const evento = await eventoService.encerrarEvento(
+            req.params.id,
+            req.adm.id_adm
+        );
+
+        return res.status(200).json({
+            mensagem: 'Evento encerrado com sucesso!',
+            evento
+        });
+
+    } catch (erro) {
+        return res.status(erro.status || 500).json({
+            mensagem: erro.status
+                ? erro.message
+                : 'Erro interno do servidor.'
+        });
+    }
+}
+
+// Consultar progresso
+async function consultarProgresso(req, res) {
+    try {
+        const progresso = await eventoService.consultarProgresso(
+            req.params.id,
+            req.adm.id_adm
+        );
+
+        return res.status(200).json(progresso);
+
+    } catch (erro) {
+        return res.status(erro.status || 500).json({
+            mensagem: erro.status
+                ? erro.message
+                : 'Erro interno do servidor.'
+        });
+    }
+}
 
 module.exports = {
     criarEvento,
@@ -184,5 +246,8 @@ module.exports = {
     editarEvento,
     excluirEvento,
     vincularPar,
-    removerPar
+    removerPar,
+    abrirEvento,
+    encerrarEvento,
+    consultarProgresso
 };

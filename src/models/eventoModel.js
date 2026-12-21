@@ -442,6 +442,97 @@ async function removerPar(idEvento, idAdm, idEventoPar) {
     });
 }
 
+// Abrir evento
+async function abrir(idEvento, idAdm) {
+
+    return executarTransacaoEvento(async (conexao) => {
+
+        const evento = await bloquearEvento(
+            conexao, idEvento, idAdm
+        );
+
+        if (!evento) {
+            return 'EVENTO_NAO_ENCONTRADO';
+        }
+
+        if (evento.status !== 'RASCUNHO') {
+            return 'STATUS_INVALIDO';
+        }
+
+        // Verificar quantidade total de frases
+        const [frases] = await conexao.execute(`
+            SELECT COUNT(*) AS total
+            FROM evento_frase
+            WHERE id_evento = ?
+        `, [idEvento]);
+
+        const totalFrases = Number(frases[0].total);
+
+        if (totalFrases !== evento.qtd_participantes) {
+            return 'QUANTIDADE_INCORRETA';
+        }
+
+        // Verificar se todos os pares estão completos
+        const [paresIncompletos] = await conexao.execute(`
+            SELECT ep.id_evento_par
+            FROM evento_par ep
+            LEFT JOIN evento_frase ef
+                ON ef.id_evento_par = ep.id_evento_par
+                AND ef.id_evento = ep.id_evento
+            WHERE ep.id_evento = ?
+            GROUP BY ep.id_evento_par
+            HAVING COUNT(ef.id_evento_frase) <> 2
+        `, [idEvento]);
+
+        if (paresIncompletos.length > 0) {
+            return 'PARES_INCOMPLETOS';
+        }
+
+        // Alterar status para ABERTO
+        await conexao.execute(`
+            UPDATE evento
+            SET status = 'ABERTO'
+            WHERE id_evento = ?
+            AND id_adm = ?
+        `, [idEvento, idAdm]);
+
+        return 'OK';
+    });
+}
+
+// Encerrar evento
+async function encerrar(idEvento, idAdm) {
+
+    return executarTransacaoEvento(async (conexao) => {
+
+        const evento = await bloquearEvento(
+            conexao, idEvento, idAdm
+        );
+
+        if (!evento) {
+            return 'EVENTO_NAO_ENCONTRADO';
+        }
+
+        // Verificar se o evento pode ser encerrado
+        if (
+            evento.status !== 'ABERTO' &&
+            evento.status !== 'CONCLUIDO'
+        ) {
+            return 'STATUS_INVALIDO';
+        }
+
+        // Alterar status para ENCERRADO
+        await conexao.execute(`
+            UPDATE evento
+            SET status = 'ENCERRADO'
+            WHERE id_evento = ?
+            AND id_adm = ?
+        `, [idEvento, idAdm]);
+
+        return 'OK';
+    });
+}
+
 module.exports = {
     criar,
     listarParesDoEvento,
@@ -450,5 +541,7 @@ module.exports = {
     atualizar,
     excluir,
     vincularPar,
-    removerPar
+    removerPar,
+    abrir,
+    encerrar
 };

@@ -27,4 +27,13 @@ router.delete(
     eventoController.removerPar
 );
 
+// Gerenciamento do status do evento
+router.post('/:id/abrir', eventoController.abrirEvento);
+
+router.post('/:id/encerrar', eventoController.encerrarEvento);
+
+// Consultar progresso
+router.get('/:id/progresso', eventoController.consultarProgresso);
+
+
 module.exports = router;

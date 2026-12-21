@@ -614,6 +614,101 @@ async function removerPar(idEvento, idAdm, idEventoPar) {
     return visualizarEvento(String(idEvento), idAdm);
 }
 
+// Abrir evento
+async function abrirEvento(idEvento, idAdm) {
+
+    idEvento = validarIdEventoCrud(idEvento);
+
+    const resultado = await eventoModel.abrir(
+        idEvento,
+        idAdm
+    );
+
+    if (resultado === 'EVENTO_NAO_ENCONTRADO') {
+        throw criarErro('Evento não encontrado.', 404);
+    }
+
+    if (resultado === 'STATUS_INVALIDO') {
+        throw criarErro(
+            'Somente eventos em rascunho podem ser abertos.',
+            409
+        );
+    }
+
+    if (resultado === 'QUANTIDADE_INCORRETA') {
+        throw criarErro(
+            'A quantidade de frases deve ser igual à quantidade de participantes.',
+            409
+        );
+    }
+
+    if (resultado === 'PARES_INCOMPLETOS') {
+        throw criarErro(
+            'Existem pares de frases incompletos.',
+            409
+        );
+    }
+
+    if (resultado !== 'OK') {
+        throw new Error('Resultado inesperado da operação.');
+    }
+
+    return visualizarEvento(String(idEvento), idAdm);
+}
+
+// Encerrar evento
+async function encerrarEvento(idEvento, idAdm) {
+
+    idEvento = validarIdEventoCrud(idEvento);
+
+    const resultado = await eventoModel.encerrar(
+        idEvento,
+        idAdm
+    );
+
+    if (resultado === 'EVENTO_NAO_ENCONTRADO') {
+        throw criarErro('Evento não encontrado.', 404);
+    }
+
+    if (resultado === 'STATUS_INVALIDO') {
+        throw criarErro(
+            'Somente eventos abertos ou concluídos podem ser encerrados.',
+            409
+        );
+    }
+
+    if (resultado !== 'OK') {
+        throw new Error('Resultado inesperado da operação.');
+    }
+
+    return visualizarEvento(String(idEvento), idAdm);
+}
+
+// Consultar progresso do evento
+async function consultarProgresso(idEvento, idAdm) {
+
+    idEvento = validarIdEventoCrud(idEvento);
+
+    const evento = await eventoModel.buscarPorId(
+        idEvento,
+        idAdm
+    );
+
+    if (!evento) {
+        throw criarErro('Evento não encontrado.', 404);
+    }
+
+    const dados = formatarEvento(evento);
+
+    return {
+        idEvento: dados.idEvento,
+        nome: dados.nome,
+        status: dados.status,
+        qtdParticipantes: dados.qtdParticipantes,
+        progresso: dados.progresso
+    };
+}
+
 module.exports = {
     criarEvento,
     listarEventos,
@@ -621,5 +716,8 @@ module.exports = {
     editarEvento,
     excluirEvento,
     vincularPar,
-    removerPar
+    removerPar,
+    consultarProgresso,
+    abrirEvento,
+    encerrarEvento
 };
