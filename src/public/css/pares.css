@@ -1,0 +1,78 @@
+/* Cards de pares */
+
+.par-card {
+    background: #ffffff;
+    border: 1px solid #E4DFE7;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    list-style: none;
+}
+
+.par-card h3 {
+    color: #29243B;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Visibilidade */
+
+.par-visibilidade {
+    display: inline-block;
+    background: #E8DFF8;
+    color: #6242B1;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+/* Frases complementares */
+
+.par-frases {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.par-frases p {
+    padding: 16px;
+    border-radius: 10px;
+    background: #F0EBFA;
+    color: #6242B1;
+    overflow-wrap: anywhere;
+}
+
+.par-frases p:nth-child(2) {
+    background: #FCEDE4;
+    color: #9B5531;
+}
+
+/* Botões */
+
+.par-acoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#editor-par {
+    margin: 24px 0;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+    .par-frases {
+        grid-template-columns: 1fr;
+    }
+
+    .par-card {
+        padding: 16px;
+    }
+
+}

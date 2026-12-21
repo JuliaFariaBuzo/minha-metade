@@ -8,7 +8,14 @@
     <title>Área administrativa | Minha Metade</title>
 
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/eventos.css">
+    <link rel="stylesheet" href="/css/pares.css">
+    <link rel="stylesheet" href="/css/perfil.css">
+
     <script src="/js/admin.js" defer></script>
+    <script src="/js/eventos.js" defer></script>
+    <script src="/js/pares.js" defer></script>
+    <script src="/js/perfil.js" defer></script>
 </head>
 
 <body>
@@ -50,24 +57,13 @@
                     <div class="field">
                         <label for="login-email">E-mail</label>
 
-                        <input
-                            type="email"
-                            id="login-email"
-                            autocomplete="email"
-                            placeholder="voce@email.com"
-                            required
-                        >
+                        <input type="email" id="login-email" autocomplete="email" placeholder="voce@email.com" required>
                     </div>
 
                     <div class="field">
                         <label for="login-senha">Senha</label>
 
-                        <input
-                            type="password"
-                            id="login-senha"
-                            autocomplete="current-password"
-                            required
-                        >
+                        <input type="password" id="login-senha" autocomplete="current-password" required>
                     </div>
 
                     <button type="submit" class="btn primary">
@@ -97,39 +93,20 @@
                     <div class="field">
                         <label for="cadastro-nome">Nome</label>
 
-                        <input
-                            type="text"
-                            id="cadastro-nome"
-                            autocomplete="name"
-                            maxlength="100"
-                            required
-                        >
+                        <input type="text" id="cadastro-nome" autocomplete="name" maxlength="100" required>
                     </div>
 
                     <div class="field">
                         <label for="cadastro-email">E-mail</label>
 
-                        <input
-                            type="email"
-                            id="cadastro-email"
-                            autocomplete="email"
-                            maxlength="255"
-                            required
-                        >
+                        <input type="email" id="cadastro-email" autocomplete="email" maxlength="255" required>
                     </div>
 
                     <div class="field">
                         <label for="cadastro-senha">Senha</label>
 
-                        <input
-                            type="password"
-                            id="cadastro-senha"
-                            autocomplete="new-password"
-                            minlength="12"
-                            maxlength="128"
-                            placeholder="Mínimo de 12 caracteres"
-                            required
-                        >
+                        <input type="password" id="cadastro-senha" autocomplete="new-password" minlength="12"
+                            maxlength="128" placeholder="Mínimo de 12 caracteres" required>
                     </div>
 
                     <button type="submit" class="btn primary">
@@ -146,26 +123,371 @@
 
             <!-- Dashboard inicial -->
 
-            <section id="tela-dashboard" hidden>
+            <!-- Dashboard administrativo -->
+            <section id="tela-dashboard" class="dashboard-layout" hidden>
 
-                <h1>Meus eventos</h1>
+                <!-- Menu lateral -->
+                <aside class="sidebar">
 
-                <p class="auth-description">
-                    Acompanhe seus eventos cadastrados.
-                </p>
+                    <a href="/" class="brand">
+                        <img src="/images/logo.svg" alt="">
+                        <span>minha metade.</span>
+                    </a>
 
-                <ul id="lista-eventos" class="event-list"></ul>
+                    <nav class="dashboard-nav">
 
-                <button id="atualizar-eventos" class="btn secondary">
-                    Atualizar eventos
-                </button>
+                        <button data-abrir-painel="visao">
+                            Visão geral
+                        </button>
 
-                <button id="btn-sair" class="btn primary">
-                    Sair
-                </button>
+                        <button data-abrir-painel="eventos">
+                            Meus eventos
+                        </button>
+
+                        <button data-abrir-painel="biblioteca">
+                            Biblioteca pública
+                        </button>
+
+                        <button data-abrir-painel="pares">
+                            Meus pares
+                        </button>
+
+                        <button data-abrir-painel="perfil">
+                            Meu perfil
+                        </button>
+
+                    </nav>
+
+                    <button id="btn-sair" class="btn secondary">
+                        Sair
+                    </button>
+
+                </aside>
+
+                <!-- Conteúdo principal -->
+                <div class="dashboard-content">
+
+                    <!-- Visão geral -->
+                    <section data-painel="visao">
+
+                        <h1>Visão geral</h1>
+
+                        <p class="auth-description">
+                            Acompanhe seus eventos e prepare novos encontros.
+                        </p>
+
+                        <div class="dashboard-stats">
+
+                            <article class="stat-card">
+                                <h3>Eventos ativos</h3>
+                                <strong id="total-ativos">—</strong>
+                            </article>
+
+                            <article class="stat-card">
+                                <h3>Pares próprios</h3>
+                                <strong id="total-pares">—</strong>
+                            </article>
+
+                            <article class="stat-card">
+                                <h3>Sorteios concluídos</h3>
+                                <strong id="total-concluidos">—</strong>
+                            </article>
+
+                        </div>
+
+                        <div class="section-heading">
+
+                            <h2>Eventos recentes</h2>
+
+                            <button data-abrir-painel="criar" class="btn primary">
+                                + Criar evento
+                            </button>
+
+                        </div>
+
+                        <ul id="lista-recentes" class="event-list"></ul>
+
+                    </section>
+
+                    <!-- Meus eventos -->
+                    <section data-painel="eventos" hidden>
+
+                        <h1>Meus eventos</h1>
+
+                        <p class="auth-description">
+                            Consulte e gerencie seus eventos.
+                        </p>
+
+                        <div class="section-heading">
+
+                            <button id="atualizar-eventos" class="btn secondary">
+                                Atualizar
+                            </button>
+
+                            <button data-abrir-painel="criar" class="btn primary">
+                                + Novo evento
+                            </button>
+
+                        </div>
+
+                        <ul id="lista-eventos" class="event-list"></ul>
+
+                    </section>
+
+                    <!-- Criar evento -->
+                    <section data-painel="criar" hidden>
+
+                        <h1>Criar evento</h1>
+
+                        <p class="auth-description">
+                            Configure as informações do seu evento.
+                        </p>
+
+                        <form id="form-evento" class="dashboard-form">
+
+                            <div class="field">
+                                <label for="evento-nome">Nome do evento</label>
+
+                                <input type="text" id="evento-nome" maxlength="100" placeholder="Ex.: Natal em família"
+                                    required>
+                            </div>
+
+                            <div class="field">
+                                <label for="evento-descricao">Descrição</label>
+
+                                <textarea id="evento-descricao" maxlength="2000" rows="4"
+                                    placeholder="Descreva seu evento"></textarea>
+                            </div>
+
+                            <div class="field">
+                                <label for="evento-data">Data do evento</label>
+
+                                <input type="datetime-local" id="evento-data" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="evento-quantidade">
+                                    Quantidade de participantes
+                                </label>
+
+                                <input type="number" id="evento-quantidade" min="2" step="2" required>
+
+                                <small>A quantidade deverá ser par.</small>
+                            </div>
+
+                            <div class="field">
+                                <label for="evento-senha">Senha do evento</label>
+
+                                <input type="password" id="evento-senha" minlength="8" maxlength="128"
+                                    autocomplete="new-password" required>
+                            </div>
+
+                            <div class="form-actions">
+
+                                <button type="submit" class="btn primary">
+                                    Criar evento
+                                </button>
+
+                                <button type="button" data-abrir-painel="eventos" class="btn secondary">
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                    <!-- Detalhes do evento -->
+                    <section data-painel="detalhes" hidden>
+
+                        <button data-abrir-painel="eventos" class="btn secondary">
+                            Voltar aos eventos
+                        </button>
+
+                        <div id="detalhes-evento" class="details-card"></div>
+
+                    </section>
+
+                    <!-- Biblioteca pública -->
+                    <section data-painel="biblioteca" hidden>
+
+                        <h1>Biblioteca pública</h1>
+
+                        <p class="auth-description">
+                            Conheça os pares disponíveis para todos
+                            os administradores.
+                        </p>
+
+                        <ul id="lista-biblioteca" class="event-list"></ul>
+
+                    </section>
+
+                    <!-- Pares privados -->
+                    <section data-painel="pares" hidden>
+
+                        <div class="section-heading">
+
+                            <div>
+                                <h1>Meus pares personalizados</h1>
+
+                                <p>Crie frases complementares exclusivas para seus eventos.</p>
+                            </div>
+
+                            <button id="novo-par" type="button" class="btn primary">
+                                + Criar par
+                            </button>
+
+                        </div>
+
+                        <div id="editor-par" hidden>
+
+                            <form id="form-par" class="dashboard-form details-card">
+
+                                <h2 id="titulo-form-par">Novo par</h2>
+
+                                <div class="field">
+
+                                    <label for="par-descricao">Nome do par</label>
+
+                                    <input type="text" id="par-descricao" placeholder="Ex.: Queijo e goiabada"
+                                        maxlength="255" required>
+
+                                </div>
+
+                                <div class="field">
+
+                                    <label for="par-frase-1">Primeira frase</label>
+
+                                    <textarea id="par-frase-1" placeholder="Eu sou o queijo sem goiabada."
+                                        maxlength="2000" rows="3" required></textarea>
+
+                                </div>
+
+                                <div class="field">
+
+                                    <label for="par-frase-2">Segunda frase</label>
+
+                                    <textarea id="par-frase-2" placeholder="Eu sou a goiabada sem queijo."
+                                        maxlength="2000" rows="3" required></textarea>
+
+                                </div>
+
+                                <div class="form-actions">
+
+                                    <button type="button" id="cancelar-par" class="btn secondary">
+                                        Cancelar
+                                    </button>
+
+                                    <button type="submit" class="btn primary">
+                                        Salvar par
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                        <ul id="lista-pares" class="event-list"></ul>
+
+                    </section>
+
+                    <!-- Perfil -->
+                    <section data-painel="perfil" hidden>
+
+                        <h1>Meu perfil</h1>
+
+                        <p class="auth-description">
+                            Gerencie suas informações pessoais e configurações de segurança.
+                        </p>
+
+                        <div id="dados-perfil" hidden>
+
+                            <form id="form-perfil" class="dashboard-form details-card">
+
+                                <h2>Dados pessoais</h2>
+
+                                <div class="field">
+                                    <label for="perfil-nome">Nome</label>
+
+                                    <input type="text" id="perfil-nome" maxlength="100" autocomplete="name" required>
+                                </div>
+
+                                <div class="field">
+                                    <label for="perfil-email">E-mail</label>
+
+                                    <input type="email" id="perfil-email" maxlength="255" autocomplete="email" required>
+                                </div>
+
+                                <h2>Alterar senha</h2>
+
+                                <div class="field">
+                                    <label for="perfil-senha-atual">Senha atual</label>
+
+                                    <input type="password" id="perfil-senha-atual" autocomplete="current-password"
+                                        maxlength="128">
+
+                                    <small>
+                                        Obrigatória para alterar o e-mail ou a senha.
+                                    </small>
+                                </div>
+
+                                <div class="field">
+                                    <label for="perfil-nova-senha">Nova senha</label>
+
+                                    <input type="password" id="perfil-nova-senha" autocomplete="new-password"
+                                        minlength="12" maxlength="128" placeholder="Mínimo de 12 caracteres">
+
+                                    <small>
+                                        Deixe em branco para manter sua senha atual.
+                                    </small>
+                                </div>
+
+                                <div class="field">
+                                    <label for="perfil-confirmar-senha">
+                                        Confirmar nova senha
+                                    </label>
+
+                                    <input type="password" id="perfil-confirmar-senha" autocomplete="new-password"
+                                        maxlength="128">
+                                </div>
+
+                                <button type="submit" class="btn primary">
+                                    Salvar alterações
+                                </button>
+
+                            </form>
+
+                            <form id="form-excluir-perfil" class="details-card danger-zone">
+
+                                <h2>Excluir conta</h2>
+
+                                <p>
+                                    A exclusão da sua conta é permanente.
+                                    Confirme sua senha para continuar.
+                                </p>
+
+                                <div class="field">
+                                    <label for="excluir-perfil-senha">Senha atual</label>
+
+                                    <input type="password" id="excluir-perfil-senha" autocomplete="current-password"
+                                        maxlength="128" required>
+                                </div>
+
+                                <button type="submit" class="btn danger">
+                                    Excluir minha conta
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </section>
+
+                </div>
 
             </section>
-
             <p id="mensagem" class="message" role="status"></p>
 
         </section>
