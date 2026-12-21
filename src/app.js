@@ -4,6 +4,7 @@ const authRoutes = require('./routes/authRoutes');
 const admRoutes = require('./routes/admRoutes');
 const parRoutes = require('./routes/parRoutes');
 const eventoRoutes = require('./routes/eventoRoutes');
+const participanteRoutes = require('./routes/participanteRoutes');
 
 const app = express();
 
@@ -12,7 +13,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/api/perfil', admRoutes);
 app.use('/api/pares', parRoutes);
-app.use('/api/eventos', eventoRoutes)
+app.use('/api', participanteRoutes);
+app.use('/api/eventos', eventoRoutes);
 
 
 // Rotas de autenticacao
