@@ -4,10 +4,16 @@ const authMiddleware = require('../middlewares/authMiddleware');
 
 const router = express.Router();
 
-// Todas as rotas deste arquivo exigem autenticacao
+// Proteger todas as rotas
 router.use(authMiddleware.autenticar);
 
 // Visualizar perfil
 router.get('/', admController.visualizarPerfil);
+
+// Editar perfil
+router.patch('/', admController.editarPerfil);
+
+// Excluir perfil
+router.delete('/', admController.excluirPerfil);
 
 module.exports = router;
