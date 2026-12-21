@@ -102,7 +102,7 @@ async function criarEvento(idAdm, dados) {
         Number.isNaN(data.getTime()) ||
         Number.isNaN(diaCalendario.getTime()) ||
         diaCalendario.toISOString().slice(0, 10) !==
-            dataEvento.slice(0, 10) ||
+        dataEvento.slice(0, 10) ||
         data.getUTCFullYear() < 1000 ||
         data.getUTCFullYear() > 9999
     ) {
@@ -402,7 +402,7 @@ async function editarEvento(idEvento, idAdm, dados) {
             Number.isNaN(data.getTime()) ||
             Number.isNaN(diaCalendario.getTime()) ||
             diaCalendario.toISOString().slice(0, 10) !==
-                dados.dataEvento.slice(0, 10) ||
+            dados.dataEvento.slice(0, 10) ||
             data.getUTCFullYear() < 1000 ||
             data.getUTCFullYear() > 9999
         ) {
@@ -501,17 +501,11 @@ async function excluirEvento(idEvento, idAdm) {
 
     if (resultado === 'STATUS_INVALIDO') {
         throw criarErro(
-            'Somente eventos em rascunho podem ser excluídos.',
+            'Encerre o evento antes de excluí-lo.',
             409
         );
     }
 
-    if (resultado === 'POSSUI_PARTICIPANTES') {
-        throw criarErro(
-            'Não é possível excluir um evento com participantes inscritos.',
-            409
-        );
-    }
 }
 
 // Tratar os resultados das operações de vínculo

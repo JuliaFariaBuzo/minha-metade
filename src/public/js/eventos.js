@@ -282,119 +282,108 @@
     // Renderizar ações disponíveis para cada status
     function renderizarAcoes(evento) {
 
-        const acoes = document.createElement('div');
+    const acoes = document.createElement('div');
 
-        acoes.className = 'form-actions';
+    acoes.className = 'form-actions';
 
-        const rota = '/eventos/' + evento.idEvento;
+    const rota = '/eventos/' + evento.idEvento;
 
-        // Eventos em rascunho
-        if (evento.status === 'RASCUNHO') {
+    // Ações exclusivas de eventos em rascunho
+    if (evento.status === 'RASCUNHO') {
 
-            // Editar evento
-            acoes.appendChild(
-                botao('Editar evento', 'secondary', () => {
-
-                    prepararEdicao(evento);
-                })
-            );
-
-            // Abrir evento
-            const abrir = botao(
-                'Liberar sorteio',
-                'primary',
-                () => {
-
-                    if (
-                        confirm(
-                            'Liberar o evento? Após a abertura, não será possível editar os dados ou os pares.'
-                        )
-                    ) {
-
-                        executarAcao(
-                            evento,
-                            'POST',
-                            rota + '/abrir',
-                            undefined,
-                            'Evento aberto com sucesso!'
-                        );
-                    }
-                }
-            );
-
-            // Impedir abertura de evento incompleto
-            abrir.disabled =
-                evento.progresso.qtdFrases !==
-                evento.qtdParticipantes;
-
-            acoes.appendChild(abrir);
-
-            // Excluir evento
-            acoes.appendChild(
-
-                botao('Excluir evento', 'danger', () => {
-
-                    if (
-                        confirm(
-                            'Excluir este evento definitivamente? Os pares originais continuarão na biblioteca.'
-                        )
-                    ) {
-
-                        executarAcao(
-                            evento,
-                            'DELETE',
-                            rota,
-                            undefined,
-                            'Evento excluído com sucesso!',
-                            true
-                        );
-                    }
-                })
-            );
-        }
-
-        // Eventos abertos ou concluídos
-        if (
-            ['ABERTO', 'CONCLUIDO'].includes(evento.status)
-        ) {
-
-            acoes.appendChild(
-
-                botao('Encerrar evento', 'danger', () => {
-
-                    if (
-                        confirm(
-                            'Encerrar este evento? Novas inscrições e sorteios serão bloqueados.'
-                        )
-                    ) {
-
-                        executarAcao(
-                            evento,
-                            'POST',
-                            rota + '/encerrar',
-                            undefined,
-                            'Evento encerrado com sucesso!'
-                        );
-                    }
-                })
-            );
-        }
-
-        // Atualizar progresso
         acoes.appendChild(
+            botao('Editar evento', 'secondary', () => {
 
-            botao(
-                'Atualizar progresso',
-                'secondary',
-                () => {
-
-                    abrirDetalhesEvento(evento.idEvento);
-                }
-            )
+                prepararEdicao(evento);
+            })
         );
 
-        container.appendChild(acoes);
+        const abrir = botao(
+            'Liberar sorteio',
+            'primary',
+            () => {
+
+                if (confirm(
+                    'Liberar o evento? Após a abertura, não será possível editar os dados ou os pares.'
+                )) {
+
+                    executarAcao(
+                        evento,
+                        'POST',
+                        rota + '/abrir',
+                        undefined,
+                        'Evento aberto com sucesso!'
+                    );
+                }
+            }
+        );
+
+        abrir.disabled =
+            evento.progresso.qtdFrases !==
+            evento.qtdParticipantes;
+
+        acoes.appendChild(abrir);
     }
+
+    // Encerrar evento
+    if (['ABERTO', 'CONCLUIDO'].includes(evento.status)) {
+
+        acoes.appendChild(
+            botao('Encerrar evento', 'danger', () => {
+
+                if (confirm(
+                    'Encerrar este evento? Novas inscrições e sorteios serão bloqueados.'
+                )) {
+
+                    executarAcao(
+                        evento,
+                        'POST',
+                        rota + '/encerrar',
+                        undefined,
+                        'Evento encerrado com sucesso!'
+                    );
+                }
+            })
+        );
+    }
+
+    // Excluir eventos que não estejam abertos
+    if (
+        ['RASCUNHO', 'CONCLUIDO', 'ENCERRADO']
+            .includes(evento.status)
+    ) {
+
+        acoes.appendChild(
+            botao('Excluir evento', 'danger', () => {
+
+                if (confirm(
+                    'Excluir definitivamente este evento, suas inscrições e seus resultados? Os pares originais serão preservados.'
+                )) {
+
+                    executarAcao(
+                        evento,
+                        'DELETE',
+                        rota,
+                        undefined,
+                        'Evento excluído com sucesso!',
+                        true
+                    );
+                }
+            })
+        );
+    }
+
+    // Atualizar progresso
+    acoes.appendChild(
+        botao('Atualizar progresso', 'secondary', () => {
+
+            abrirDetalhesEvento(evento.idEvento);
+        })
+    );
+
+    container.appendChild(acoes);
+}
+
 
     // Renderizar pares já vinculados
     function renderizarParesVinculados(evento) {

@@ -217,10 +217,11 @@ async function editarPerfil(id, dados) {
         throw erro;
     }
 }
+
+// Excluir perfil
 // Excluir perfil
 async function excluirPerfil(id, senhaAtual) {
 
-    // Validar senha informada
     if (
         typeof senhaAtual !== 'string' ||
         !senhaAtual ||
@@ -232,37 +233,47 @@ async function excluirPerfil(id, senhaAtual) {
         );
     }
 
-    // Buscar administrador
     const administrador =
         await admModel.buscarCredenciaisPorId(id);
 
     if (!administrador) {
+
         throw criarErro(
-            'Administrador não encontrado.', 404
+            'Administrador não encontrado.',
+            404
         );
     }
 
-    // Confirmar senha
     const senhaValida = await argon2.verify(
         administrador.senha_hash,
         senhaAtual
     );
 
     if (!senhaValida) {
+
         throw criarErro(
-            'Senha atual incorreta.', 401
+            'Senha atual incorreta.',
+            401
         );
     }
 
-    // Excluir administrador
     try {
 
-        const linhasExcluidas = await admModel.excluir(
+        const resultado = await admModel.excluir(
             id,
             administrador.senha_hash
         );
 
-        if (linhasExcluidas === 0) {
+        if (resultado === 'EVENTO_ABERTO') {
+
+            throw criarErro(
+                'Encerre todos os eventos abertos antes de excluir sua conta.',
+                409
+            );
+        }
+
+        if (resultado === 0) {
+
             throw criarErro(
                 'Não foi possível excluir a conta. Tente novamente.',
                 409
@@ -271,13 +282,13 @@ async function excluirPerfil(id, senhaAtual) {
 
     } catch (erro) {
 
-        // Verificar dependencias no banco de dados
         if (
             erro.code === 'ER_ROW_IS_REFERENCED_2' ||
             erro.code === 'ER_ROW_IS_REFERENCED'
         ) {
+
             throw criarErro(
-                'Não é possível excluir a conta enquanto existirem eventos ou pares vinculados a ela.',
+                'Existe um vínculo incompatível com a exclusão da conta. Nenhum dado foi excluído.',
                 409
             );
         }

@@ -197,7 +197,9 @@
         if (!token || !perfilOriginal) return;
 
         const confirmar = window.confirm(
-            'Tem certeza de que deseja excluir sua conta? ' +
+            'Deseja realmente excluir sua conta? ' +
+            'Todos os seus eventos, inscrições, resultados ' +
+            'e pares personalizados serão excluídos permanentemente. ' +
             'Essa ação não poderá ser desfeita.'
         );
 

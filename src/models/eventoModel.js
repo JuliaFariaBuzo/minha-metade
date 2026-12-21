@@ -230,55 +230,106 @@ async function atualizar(idEvento, idAdm, dados) {
     });
 }
 
+// Excluir evento e seus registros dependentes
+// Deve ser chamada dentro de uma transação,
+// após verificar a propriedade e bloquear o evento.
+async function excluirEventoComDependencias(
+    conexao,
+    idEvento,
+    idAdm
+) {
+
+    // Identificar os participantes vinculados
+    const [participantes] = await conexao.execute(`
+        SELECT id_participante
+        FROM evento_participante
+        WHERE id_evento = ?
+        FOR UPDATE
+    `, [idEvento]);
+
+    // Excluir inscrições e resultados dos sorteios
+    await conexao.execute(`
+        DELETE FROM evento_participante
+        WHERE id_evento = ?
+    `, [idEvento]);
+
+    // Excluir frases incorporadas ao evento
+    await conexao.execute(`
+        DELETE FROM evento_frase
+        WHERE id_evento = ?
+    `, [idEvento]);
+
+    // Excluir vínculos com os pares
+    await conexao.execute(`
+        DELETE FROM evento_par
+        WHERE id_evento = ?
+    `, [idEvento]);
+
+    // Excluir participantes que ficaram sem nenhum evento
+    for (const participante of participantes) {
+
+        await conexao.execute(`
+            DELETE FROM participante
+            WHERE id_participante = ?
+            AND NOT EXISTS (
+                SELECT 1
+                FROM evento_participante
+                WHERE id_participante = ?
+            )
+        `, [
+            participante.id_participante,
+            participante.id_participante
+        ]);
+    }
+
+    // Excluir o evento
+    const [resultado] = await conexao.execute(`
+        DELETE FROM evento
+        WHERE id_evento = ?
+        AND id_adm = ?
+    `, [idEvento, idAdm]);
+
+    if (resultado.affectedRows !== 1) {
+        throw new Error(
+            'Não foi possível concluir a exclusão do evento.'
+        );
+    }
+}
 // Excluir evento
 async function excluir(idEvento, idAdm) {
+
     return executarTransacaoEvento(async (conexao) => {
 
         const evento = await bloquearEvento(
-            conexao, idEvento, idAdm
+            conexao,
+            idEvento,
+            idAdm
         );
 
         if (!evento) {
             return 'NAO_ENCONTRADO';
         }
 
-        if (evento.status !== 'RASCUNHO') {
+        const statusPermitidos = [
+            'RASCUNHO',
+            'CONCLUIDO',
+            'ENCERRADO'
+        ];
+
+        if (!statusPermitidos.includes(evento.status)) {
             return 'STATUS_INVALIDO';
         }
 
-        // Verificar se existem participantes
-        const [rows] = await conexao.execute(`
-            SELECT COUNT(*) AS total
-            FROM evento_participante
-            WHERE id_evento = ?
-        `, [idEvento]);
-
-        if (Number(rows[0].total) > 0) {
-            return 'POSSUI_PARTICIPANTES';
-        }
-
-        // Excluir vínculos com as frases
-        await conexao.execute(`
-            DELETE FROM evento_frase
-            WHERE id_evento = ?
-        `, [idEvento]);
-
-        // Excluir vínculos com os pares
-        await conexao.execute(`
-            DELETE FROM evento_par
-            WHERE id_evento = ?
-        `, [idEvento]);
-
-        // Excluir o evento
-        await conexao.execute(`
-            DELETE FROM evento
-            WHERE id_evento = ?
-            AND id_adm = ?
-        `, [idEvento, idAdm]);
+        await excluirEventoComDependencias(
+            conexao,
+            idEvento,
+            idAdm
+        );
 
         return 'OK';
     });
 }
+
 
 // Vincular par ao evento
 async function vincularPar(idEvento, idAdm, idPar) {
@@ -539,6 +590,7 @@ module.exports = {
     listarPorAdm,
     buscarPorId,
     atualizar,
+    excluirEventoComDependencias,
     excluir,
     vincularPar,
     removerPar,
