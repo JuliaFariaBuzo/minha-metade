@@ -280,11 +280,175 @@ async function excluir(idEvento, idAdm) {
     });
 }
 
+// Vincular par ao evento
+async function vincularPar(idEvento, idAdm, idPar) {
+
+    return executarTransacaoEvento(async (conexao) => {
+
+        // Verificar se o evento pertence ao administrador
+        const evento = await bloquearEvento(
+            conexao, idEvento, idAdm
+        );
+
+        if (!evento) {
+            return 'EVENTO_NAO_ENCONTRADO';
+        }
+
+        if (evento.status !== 'RASCUNHO') {
+            return 'STATUS_INVALIDO';
+        }
+
+        // Verificar se o administrador pode utilizar o par
+        const [pares] = await conexao.execute(`
+            SELECT id_par
+            FROM par
+            WHERE id_par = ?
+            AND (
+                visibilidade = 'PUBLICO'
+                OR (
+                    visibilidade = 'PRIVADO'
+                    AND id_adm = ?
+                )
+            )
+            FOR UPDATE
+        `, [idPar, idAdm]);
+
+        if (pares.length === 0) {
+            return 'PAR_NAO_ENCONTRADO';
+        }
+
+        // Verificar se o par já está vinculado
+        const [vinculos] = await conexao.execute(`
+            SELECT id_evento_par
+            FROM evento_par
+            WHERE id_evento = ?
+            AND id_par = ?
+        `, [idEvento, idPar]);
+
+        if (vinculos.length > 0) {
+            return 'PAR_DUPLICADO';
+        }
+
+        // Buscar as frases do par
+        const [frases] = await conexao.execute(`
+            SELECT id_frase, descricao, ordem
+            FROM frase
+            WHERE id_par = ?
+            ORDER BY ordem
+            FOR UPDATE
+        `, [idPar]);
+
+        if (
+            frases.length !== 2 ||
+            frases[0].ordem !== 1 ||
+            frases[1].ordem !== 2
+        ) {
+            return 'PAR_INCOMPLETO';
+        }
+
+        // Verificar quantidade de frases no evento
+        const [quantidade] = await conexao.execute(`
+            SELECT COUNT(*) AS total
+            FROM evento_frase
+            WHERE id_evento = ?
+        `, [idEvento]);
+
+        const totalFrases = Number(quantidade[0].total);
+
+        if (totalFrases + 2 > evento.qtd_participantes) {
+            return 'LIMITE_ATINGIDO';
+        }
+
+        // Criar vínculo entre evento e par
+        const [resultado] = await conexao.execute(`
+            INSERT INTO evento_par (
+                id_evento,
+                id_par
+            )
+            VALUES (?, ?)
+        `, [idEvento, idPar]);
+
+        const idEventoPar = resultado.insertId;
+
+        // Copiar as duas frases para o evento
+        for (const frase of frases) {
+
+            await conexao.execute(`
+                INSERT INTO evento_frase (
+                    id_evento,
+                    id_evento_par,
+                    id_par,
+                    id_frase,
+                    texto_frase
+                )
+                VALUES (?, ?, ?, ?, ?)
+            `, [
+                idEvento,
+                idEventoPar,
+                idPar,
+                frase.id_frase,
+                frase.descricao
+            ]);
+        }
+
+        return 'OK';
+    });
+}
+
+// Remover par do evento
+async function removerPar(idEvento, idAdm, idEventoPar) {
+
+    return executarTransacaoEvento(async (conexao) => {
+
+        const evento = await bloquearEvento(
+            conexao, idEvento, idAdm
+        );
+
+        if (!evento) {
+            return 'EVENTO_NAO_ENCONTRADO';
+        }
+
+        if (evento.status !== 'RASCUNHO') {
+            return 'STATUS_INVALIDO';
+        }
+
+        // Verificar se o vínculo pertence ao evento
+        const [vinculos] = await conexao.execute(`
+            SELECT id_evento_par
+            FROM evento_par
+            WHERE id_evento_par = ?
+            AND id_evento = ?
+        `, [idEventoPar, idEvento]);
+
+        if (vinculos.length === 0) {
+            return 'VINCULO_NAO_ENCONTRADO';
+        }
+
+        // Remover frases vinculadas
+        await conexao.execute(`
+            DELETE FROM evento_frase
+            WHERE id_evento_par = ?
+            AND id_evento = ?
+        `, [idEventoPar, idEvento]);
+
+        // Remover vínculo do par
+        await conexao.execute(`
+            DELETE FROM evento_par
+            WHERE id_evento_par = ?
+            AND id_evento = ?
+        `, [idEventoPar, idEvento]);
+
+        return 'OK';
+    });
+}
+
 module.exports = {
     criar,
     listarParesDoEvento,
     listarPorAdm,
     buscarPorId,
     atualizar,
-    excluir
+    excluir,
+    vincularPar,
+    removerPar
 };

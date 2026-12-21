@@ -514,10 +514,112 @@ async function excluirEvento(idEvento, idAdm) {
     }
 }
 
+// Tratar os resultados das operações de vínculo
+function verificarResultadoVinculo(resultado) {
+
+    const erros = {
+        EVENTO_NAO_ENCONTRADO: [
+            'Evento não encontrado.', 404
+        ],
+        STATUS_INVALIDO: [
+            'Somente eventos em rascunho podem ser modificados.',
+            409
+        ],
+        PAR_NAO_ENCONTRADO: [
+            'Par não encontrado.', 404
+        ],
+        PAR_DUPLICADO: [
+            'Este par já está vinculado ao evento.', 409
+        ],
+        PAR_INCOMPLETO: [
+            'O par deve possuir duas frases.', 409
+        ],
+        LIMITE_ATINGIDO: [
+            'A quantidade máxima de frases seria ultrapassada.',
+            409
+        ],
+        VINCULO_NAO_ENCONTRADO: [
+            'Par vinculado não encontrado neste evento.', 404
+        ]
+    };
+
+    if (erros[resultado]) {
+        const [mensagem, status] = erros[resultado];
+
+        throw criarErro(mensagem, status);
+    }
+
+    if (resultado !== 'OK') {
+        throw new Error('Resultado inesperado da operação.');
+    }
+}
+
+// Vincular par ao evento
+async function vincularPar(idEvento, idAdm, dados) {
+
+    idEvento = validarIdEventoCrud(idEvento);
+
+    if (
+        !dados ||
+        typeof dados !== 'object' ||
+        Array.isArray(dados) ||
+        Object.keys(dados).some(campo => campo !== 'idPar')
+    ) {
+        throw criarErro('Dados inválidos.', 400);
+    }
+
+    const { idPar } = dados;
+
+    // Validar ID do par
+    if (
+        !Number.isInteger(idPar) ||
+        idPar <= 0 ||
+        idPar > 2147483647
+    ) {
+        throw criarErro('ID do par inválido.', 400);
+    }
+
+    const resultado = await eventoModel.vincularPar(
+        idEvento,
+        idAdm,
+        idPar
+    );
+
+    verificarResultadoVinculo(resultado);
+
+    return visualizarEvento(String(idEvento), idAdm);
+}
+
+// Remover par do evento
+async function removerPar(idEvento, idAdm, idEventoPar) {
+
+    idEvento = validarIdEventoCrud(idEvento);
+
+    // Validar ID do vínculo
+    if (
+        !/^[1-9]\d*$/.test(String(idEventoPar)) ||
+        Number(idEventoPar) > 2147483647
+    ) {
+        throw criarErro('ID do vínculo inválido.', 400);
+    }
+
+    const resultado = await eventoModel.removerPar(
+        idEvento,
+        idAdm,
+        Number(idEventoPar)
+    );
+
+    verificarResultadoVinculo(resultado);
+
+    return visualizarEvento(String(idEvento), idAdm);
+}
+
 module.exports = {
     criarEvento,
     listarEventos,
     visualizarEvento,
     editarEvento,
-    excluirEvento
+    excluirEvento,
+    vincularPar,
+    removerPar
 };

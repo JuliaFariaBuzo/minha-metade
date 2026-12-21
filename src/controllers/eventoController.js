@@ -131,10 +131,58 @@ async function excluirEvento(req, res) {
     }
 }
 
+// Vincular par ao evento
+async function vincularPar(req, res) {
+    try {
+        const evento = await eventoService.vincularPar(
+            req.params.id,
+            req.adm.id_adm,
+            req.body
+        );
+
+        return res.status(201).json({
+            mensagem: 'Par vinculado com sucesso!',
+            evento
+        });
+
+    } catch (erro) {
+        return res.status(erro.status || 500).json({
+            mensagem: erro.status
+                ? erro.message
+                : 'Erro interno do servidor.'
+        });
+    }
+}
+
+// Remover par do evento
+async function removerPar(req, res) {
+    try {
+        const evento = await eventoService.removerPar(
+            req.params.id,
+            req.adm.id_adm,
+            req.params.idEventoPar
+        );
+
+        return res.status(200).json({
+            mensagem: 'Par removido com sucesso!',
+            evento
+        });
+
+    } catch (erro) {
+        return res.status(erro.status || 500).json({
+            mensagem: erro.status
+                ? erro.message
+                : 'Erro interno do servidor.'
+        });
+    }
+}
+
 module.exports = {
     criarEvento,
     listarEventos,
     visualizarEvento, 
     editarEvento,
-    excluirEvento
+    excluirEvento,
+    vincularPar,
+    removerPar
 };

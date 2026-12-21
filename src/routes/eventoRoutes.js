@@ -19,4 +19,12 @@ router.patch('/:id', eventoController.editarEvento);
 
 router.delete('/:id', eventoController.excluirEvento);
 
+// Gerenciamento dos pares vinculados
+router.post('/:id/pares', eventoController.vincularPar);
+
+router.delete(
+    '/:id/pares/:idEventoPar',
+    eventoController.removerPar
+);
+
 module.exports = router;
