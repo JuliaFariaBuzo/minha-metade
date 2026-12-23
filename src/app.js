@@ -35,4 +35,16 @@ app.get('/admin', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'admin.html'));
 });
 
+// Página do participante
+app.get('/eventos/:codigo', (req, res) => {
+
+    res.sendFile(
+        path.join(
+            __dirname,
+            'views',
+            'participante.html'
+        )
+    );
+});
+
 module.exports = app;

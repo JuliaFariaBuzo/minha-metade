@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Participar do evento | Minha Metade</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/participante.css">
+
+    <script src="/js/participante.js" defer></script>
+
+</head>
+
+<body>
+
+    <main class="participante-layout">
+
+        <a href="/" class="brand">
+
+            <img src="/images/logo.svg" alt="">
+
+            <span>minha metade.</span>
+
+        </a>
+
+        <section class="participante-card">
+
+            <div id="informacoes-evento" hidden>
+
+                <span id="status-evento"
+                    class="participante-status">
+                </span>
+
+                <h1 id="nome-evento"></h1>
+
+                <p id="data-evento"></p>
+
+                <p id="descricao-evento"></p>
+
+            </div>
+
+            <form id="form-participante" hidden>
+
+                <h2>Participe do evento</h2>
+
+                <div class="field">
+
+                    <label for="participante-nome">
+                        Seu nome
+                    </label>
+
+                    <input
+                        id="participante-nome"
+                        type="text"
+                        autocomplete="name"
+                        maxlength="100"
+                        placeholder="Como você se chama?"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="participante-senha">
+                        Senha do evento
+                    </label>
+
+                    <div class="campo-senha">
+
+                        <input
+                            id="participante-senha"
+                            type="password"
+                            maxlength="128"
+                            required
+                        >
+
+                        <button
+                            id="mostrar-senha"
+                            type="button"
+                            class="alternar-senha"
+                        >
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn primary">
+                    Participar do evento
+                </button>
+
+            </form>
+
+            <section id="painel-participante" hidden>
+
+                <h2 id="saudacao"></h2>
+
+                <p id="status-participante"></p>
+
+                <div class="codigo-acesso">
+
+                    <h3>Seu código de acesso</h3>
+
+                    <p>
+                        Guarde este código em um local seguro
+                        para consultar sua frase posteriormente.
+                        Não compartilhe com outras pessoas.
+                    </p>
+
+                    <input id="codigo-acesso"
+                        type="text" readonly
+                        autocomplete="off"
+                        spellcheck="false">
+
+                    <button
+                        id="copiar-codigo"
+                        type="button"
+                        class="btn secondary"
+                    >
+                        Copiar meu código
+                    </button>
+
+                </div>
+
+                <button
+                    id="sortear-frase"
+                    type="button"
+                    class="btn primary"
+                    hidden
+                >
+                    Sortear minha frase
+                </button>
+
+                <div id="resultado-sorteio" hidden>
+
+                    <h2>Sua metade é...</h2>
+
+                    <p id="frase-sorteada"></p>
+
+                    <small>
+                        Guarde o segredo até o encontro!
+                    </small>
+
+                </div>
+
+                <button
+                    id="atualizar-status"
+                    type="button"
+                    class="btn secondary"
+                >
+                    Atualizar status
+                </button>
+
+            </section>
+
+            <form id="form-recuperar" hidden>
+
+                <h2>Já participei deste evento</h2>
+
+                <div class="field">
+
+                    <label for="recuperar-codigo">
+                        Seu código de acesso
+                    </label>
+
+                    <input
+                        id="recuperar-codigo"
+                        type="password"
+                        autocomplete="off"
+                        spellcheck="false"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="btn secondary">
+                    Recuperar minha participação
+                </button>
+
+            </form>
+
+            <p id="mensagem"
+                class="message"
+                role="status">
+                Carregando evento...
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
