@@ -251,8 +251,5 @@ CREATE TABLE evento_participante (
 ) ENGINE = InnoDB;
 
 
-
-USE minha_metade;
-
 START TRANSACTION;
 

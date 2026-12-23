@@ -231,6 +231,15 @@ async function consultarProgresso(req, res) {
         return res.status(200).json(progresso);
 
     } catch (erro) {
+
+        console.error('Erro ao criar evento:', {
+            nome: erro.name,
+            codigo: erro.code,
+            errno: erro.errno,
+            sqlState: erro.sqlState,
+            stack: erro.stack?.split('\n').slice(1, 6).join('\n')
+        });
+        
         return res.status(erro.status || 500).json({
             mensagem: erro.status
                 ? erro.message
@@ -242,7 +251,7 @@ async function consultarProgresso(req, res) {
 module.exports = {
     criarEvento,
     listarEventos,
-    visualizarEvento, 
+    visualizarEvento,
     editarEvento,
     excluirEvento,
     vincularPar,
